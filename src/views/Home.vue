@@ -1178,95 +1178,404 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.admin {
-  max-width: 800px;
+/* ========== 全局重置 ========== */
+.app {
+  text-align: center;
+  padding: 0;
+  font-family: 'Noto Sans SC', Arial, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+/* ========== 课程大厅 ========== */
+.lobby {
+  max-width: 1000px;
   margin: 0 auto;
   padding: 30px 20px;
-  font-family: 'Noto Sans SC', Arial, sans-serif;
 }
-.admin h1 {
-  font-size: 32px;
+.lobby h1 {
+  font-size: 36px;
   color: #333;
+  text-shadow: 2px 2px 0 rgba(255,255,255,0.5);
+}
+
+/* 导航按钮 */
+.lobby-nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 20px 0;
+}
+.nav-link {
+  font-size: 16px;
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 24px;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.nav-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+/* 录制按钮 */
+.record-entry {
   text-align: center;
+  margin: 15px 0 25px;
 }
-.upload-section {
-  background: white;
-  padding: 25px;
-  border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-  margin-bottom: 30px;
-}
-.upload-section h2 {
-  font-size: 22px;
-  color: #555;
-  margin-bottom: 15px;
-}
-.upload-section input, .upload-section select {
-  padding: 10px 15px;
-  margin: 8px 5px;
-  border: 2px solid #e0e0e0;
-  border-radius: 10px;
-  font-size: 14px;
-  outline: none;
-  transition: border 0.3s;
-}
-.upload-section input:focus, .upload-section select:focus {
-  border-color: #667eea;
-}
-.upload-section button {
-  padding: 12px 28px;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+.record-btn {
+  padding: 14px 36px;
+  font-size: 18px;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
   color: white;
   border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.record-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(245, 87, 108, 0.6);
+}
+
+/* 课程卡片网格 */
+.course-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+/* 课程卡片 */
+.course-card {
+  width: 200px;
+  padding: 25px 20px;
+  border-radius: 20px;
+  background: white;
+  border: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-align: center;
+}
+.course-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+.course-icon {
+  font-size: 56px;
+  margin-bottom: 15px;
+}
+.course-cover-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 15px;
+  object-fit: cover;
+}
+.course-name {
+  font-weight: 700;
+  font-size: 20px;
+  color: #333;
+  margin-bottom: 8px;
+}
+.course-difficulty {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.course-frames {
+  font-size: 12px;
+  color: #999;
+}
+.empty-hint {
+  text-align: center;
+  padding: 60px;
+  font-size: 20px;
+  color: #666;
+}
+
+/* ========== 课程详情页 ========== */
+.detail {
+  text-align: center;
+  padding: 40px 20px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.detail h1 {
+  font-size: 36px;
+  color: #333;
+  margin-bottom: 25px;
+}
+.detail-info {
+  font-size: 18px;
+  color: #555;
+  margin: 20px 0;
+  background: white;
+  padding: 15px 30px;
+  border-radius: 15px;
+  display: inline-block;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* 开始按钮 */
+.start-btn {
+  padding: 16px 45px;
+  font-size: 22px;
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  color: #333;
+  border: none;
+  border-radius: 35px;
+  cursor: pointer;
+  margin: 10px;
+  box-shadow: 0 6px 20px rgba(67, 233, 123, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.start-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(67, 233, 123, 0.5);
+}
+
+/* 教学按钮 */
+.teach-btn {
+  padding: 16px 45px;
+  font-size: 22px;
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: white;
+  border: none;
+  border-radius: 35px;
+  cursor: pointer;
+  margin: 10px;
+  box-shadow: 0 6px 20px rgba(79, 172, 254, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.teach-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(79, 172, 254, 0.5);
+}
+
+/* 返回按钮 */
+.back-btn {
+  background: rgba(255,255,255,0.9);
+  border: 1px solid #ddd;
+  padding: 10px 20px;
   border-radius: 25px;
   cursor: pointer;
   font-size: 16px;
-  margin-left: 10px;
-  box-shadow: 0 4px 15px rgba(102,126,234,0.4);
-  transition: transform 0.2s;
+  color: #555;
+  transition: background 0.3s;
 }
-.upload-section button:hover {
-  transform: translateY(-2px);
+.back-btn:hover {
+  background: #fff;
 }
 
-.course-list {
-  background: white;
+/* ========== 挑战/学习/录制模式公共样式 ========== */
+.challenge {
+  padding: 20px;
+  min-height: 100vh;
+}
+.challenge-header {
+  display: flex;
+  align-items: center;
+  padding: 15px 25px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* ========== 视频和画布区域 ========== */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.video-wrapper {
+  position: relative;
+  display: inline-block;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+video, canvas {
+  width: 640px;
+  height: 480px;
+  border: none;
+}
+canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.effect-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+/* ========== 评分面板 ========== */
+.panel {
+  margin-top: 25px;
+  width: 640px;
+}
+.score-area {
+  background: rgba(255,255,255,0.95);
   padding: 25px;
   border-radius: 20px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.08);
 }
-.course-list h2 {
-  font-size: 22px;
-  color: #555;
-  margin-bottom: 15px;
+.score-label {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 5px;
 }
-.course-item {
-  margin: 12px 0;
-  padding: 15px;
-  background: #f9f9f9;
+.score-value {
+  font-size: 64px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 10px 0;
+}
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: #eee;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #43e97b, #38f9d7);
+  border-radius: 6px;
+  transition: width 0.4s ease;
+}
+.score-hint {
+  margin-top: 15px;
+  font-size: 20px;
+  font-weight: 600;
+  padding: 12px 20px;
   border-radius: 12px;
+}
+
+/* 状态颜色 */
+.waiting { background: #f0f0f0; color: #888; }
+.great { background: #d4edda; color: #155724; }
+.good { background: #fff3cd; color: #856404; }
+.tryagain { background: #f8d7da; color: #721c24; }
+.guide { background: #e3f2fd; color: #1565c0; }
+
+/* ========== 倒计时 ========== */
+.start-area {
+  margin-top: 100px;
+}
+.countdown-overlay {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+}
+.countdown-number {
+  font-size: 150px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 6px 6px 0 rgba(0,0,0,0.2);
+  animation: pop 0.7s ease-out;
+}
+@keyframes pop {
+  0% { transform: scale(2.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ========== 计时器 ========== */
+.timer {
+  font-size: 22px;
+  font-weight: 700;
+  color: #e91e63;
+  background: #fff;
+  padding: 6px 16px;
+  border-radius: 20px;
+  margin-left: auto;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* ========== 结果面板 ========== */
+.result-panel {
+  margin-top: 50px;
+  background: white;
+  border-radius: 25px;
+  padding: 50px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+  display: inline-block;
+}
+.result-score {
+  font-size: 80px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 20px 0;
+}
+.result-stars {
+  font-size: 56px;
+  margin: 20px 0;
+}
+.result-detail {
+  font-size: 18px;
+  color: #888;
+  margin-bottom: 30px;
+}
+
+/* ========== 预览区域 ========== */
+.preview-section {
+  margin-top: 30px;
+  padding: 25px;
+  background: white;
+  border-radius: 20px;
+  display: inline-block;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+.preview-canvas {
+  border-radius: 12px;
+  border: 2px solid #eee;
+  margin: 10px 0;
+}
+.preview-controls {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 15px;
 }
-.course-item button {
-  padding: 8px 16px;
-  border: none;
-  border-radius: 15px;
+.preview-controls button {
+  padding: 8px 20px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
   cursor: pointer;
-  font-size: 13px;
-  margin-left: 10px;
-  transition: transform 0.2s;
+  background: white;
+  transition: background 0.3s;
 }
-.course-item button:hover {
-  transform: translateY(-1px);
+.preview-controls button:hover {
+  background: #f5f5f5;
 }
-.course-item button:first-of-type {
-  background: #ff6b6b;
-  color: white;
+
+/* ========== 录制控件 ========== */
+.record-controls {
+  margin-top: 25px;
 }
-.course-item button:last-of-type {
-  background: #51cf66;
-  color: white;
+.record-timer {
+  display: inline-block;
+  margin-left: 20px;
+  font-size: 18px;
+  color: #f44336;
+  font-weight: 700;
 }
 </style>
