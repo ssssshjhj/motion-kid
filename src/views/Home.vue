@@ -1536,11 +1536,12 @@ canvas {
 
 /* ========== 预览区域 ========== */
 .preview-section {
-  margin-top: 30px;
+  margin: 30px auto 0 auto;  /* 上下左右居中 */
   padding: 25px;
   background: white;
   border-radius: 20px;
-  display: inline-block;
+  display: block;            /* 改为 block，独占一行 */
+  max-width: 450px;           /* 限制最大宽度，防止过大 */
   box-shadow: 0 10px 30px rgba(0,0,0,0.08);
 }
 .preview-canvas {
@@ -1577,5 +1578,17 @@ canvas {
   font-size: 18px;
   color: #f44336;
   font-weight: 700;
+}
+.detail-info {
+  font-size: 18px;
+  color: #555;
+  margin: 20px auto;   /* 改为 auto 实现居中 */
+  background: white;
+  padding: 15px 30px;
+  border-radius: 15px;
+  display: block;       /* 改为 block */
+  text-align: center;   /* 文字居中 */
+  max-width: 400px;      /* 限制最大宽度，避免过宽 */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
 </style>
